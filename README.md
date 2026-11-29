@@ -30,12 +30,12 @@ Windows (PowerShell **Run as Administrator** once — Developer Mode alone does
 not refresh an already-logged-in session's token):
 
 ```powershell
-git clone https://github.com/vijaybarhate/opencode-system.git $HOME\system
-cd $HOME\system; powershell -ExecutionPolicy Bypass -File .\install.ps1
+git clone https://github.com/vijaybarhate/opencode-system.git $HOME\opencode-system
+cd $HOME\opencode-system; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 Existing files are backed up to `…/opencode/backup-<timestamp>/` first.
-(Existing Windows install of this machine lives in `C:\Users\Vijay\system`.)
+(This machine's Windows install lives in `C:\Users\Vijay\opencode-system`.)
 
 Verify symlinks:
 
@@ -57,7 +57,7 @@ with git. **No prompt or AI needed — these commands are the whole flow:**
 cd ~/opencode-system && git add -A && git commit -m "describe the change" && git push
 ```
 ```powershell
-cd C:\Users\Vijay\system; git add -A; git commit -m "describe the change"; git push
+cd C:\Users\Vijay\opencode-system; git add -A; git commit -m "describe the change"; git push
 ```
 
 **To pull changes made on the other machine:**
@@ -66,7 +66,7 @@ cd C:\Users\Vijay\system; git add -A; git commit -m "describe the change"; git p
 cd ~/opencode-system && git pull
 ```
 ```powershell
-cd C:\Users\Vijay\system; git pull
+cd C:\Users\Vijay\opencode-system; git pull
 ```
 
 Because `~/.config/opencode/` is symlinked, a `git pull` updates the live
