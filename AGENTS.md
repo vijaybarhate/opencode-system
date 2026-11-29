@@ -138,6 +138,21 @@ only when stuck or facing a deep design decision:
   steps, empty and error states — at 390px and 1440px. A control that works
   at rest can break when open.
 
+## opencode-system sync (cross-machine)
+
+Rules/agents live in the `opencode-system` repo (this `AGENTS.md` is
+symlinked from it). Sync is OpenCode's job, not the user's:
+
+- **After changing any repo file** (`AGENTS.md`, `agents/`,
+  `ARCHITECT_PROMPT.md`, installers, README): immediately
+  `git add -A && git commit -m "<what changed and why>" && git push`.
+- **Before applying changes that came from the other machine** (user says the
+  other laptop pushed, or asks to sync): `git pull` first, summarize what
+  changed, then continue. If the pull would conflict with uncommitted local
+  changes, stop and ask — never force.
+- Never commit secrets, machine-local config (`opencode.json`, `cli.json`,
+  `skills/`, `commands/`, `plugins/`), or backup folders.
+
 ## Tech-debt logging
 
 When a reviewer marks a pre-existing issue as deferred, append it as one
