@@ -1,0 +1,8 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# never commit local experiments or secrets
+.env
+*.bak
