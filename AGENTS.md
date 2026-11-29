@@ -143,6 +143,12 @@ only when stuck or facing a deep design decision:
 Rules/agents live in the `opencode-system` repo (this `AGENTS.md` is
 symlinked from it). Sync is OpenCode's job, not the user's:
 
+- **Stale-config guard — first action of a new coding session**: run
+  `git status -sb` inside the opencode-system repo (wherever it lives on
+  this machine). If the local branch is behind `origin/main`, pull (fast-
+  forward) before starting work and mention what changed; if the working
+  tree is dirty, ask Vijay before touching it. Never start work on stale
+  rules when the other machine has pushed updates.
 - **After changing any repo file** (`AGENTS.md`, `agents/`,
   `ARCHITECT_PROMPT.md`, installers, README): immediately
   `git add -A && git commit -m "<what changed and why>" && git push`.
@@ -152,6 +158,14 @@ symlinked from it). Sync is OpenCode's job, not the user's:
   changes, stop and ask — never force.
 - Never commit secrets, machine-local config (`opencode.json`, `cli.json`,
   `skills/`, `commands/`, `plugins/`), or backup folders.
+
+## Server cleanup before DONE
+
+Before declaring any task SHIP/DONE, terminate every temporary dev/backend
+server started during testing (uvicorn, vite, playwright, etc.) and verify
+the ports are free (`netstat`/`Get-NetTCPConnection` on Windows, `ss -ltnp`
+on Linux). Report the ports as freed — never leave orphan processes for the
+next task to trip over.
 
 ## Tech-debt logging
 
