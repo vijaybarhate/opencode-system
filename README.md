@@ -1,4 +1,4 @@
-# system
+# opencode-system
 
 Portable OpenCode configuration — the "Google AI Mode (brain) + OpenCode
 (small-model hands)" setup — synced across machines via a **single `main`
@@ -17,31 +17,64 @@ branch** (OS-agnostic core + thin per-OS bootstrap).
 Machine-local stuff (skills, commands, plugins, `cli.json`, `opencode.json`)
 stays out of this repo on purpose — it is not portable.
 
-## Install
+## Install (one-time, per machine)
 
 Linux/macOS:
 
 ```sh
-git clone https://github.com/vijaybarhate/system.git ~/system
-cd ~/system && bash install.sh
+git clone https://github.com/vijaybarhate/opencode-system.git ~/opencode-system
+cd ~/opencode-system && bash install.sh
 ```
 
-Windows (PowerShell):
+Windows (PowerShell **Run as Administrator** once — Developer Mode alone does
+not refresh an already-logged-in session's token):
 
 ```powershell
-git clone https://github.com/vijaybarhate/system.git $HOME\system
-cd $HOME\system; .\install.ps1
+git clone https://github.com/vijaybarhate/opencode-system.git $HOME\system
+cd $HOME\system; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 Existing files are backed up to `…/opencode/backup-<timestamp>/` first.
+(Existing Windows install of this machine lives in `C:\Users\Vijay\system`.)
 
-## Sync workflow
+Verify symlinks:
 
-Symlinks make the repo file *be* the live config, so changes travel with git:
+```sh
+ls -la ~/.config/opencode            # Linux/macOS: AGENTS.md -> …/opencode-system/…
+```
+```powershell
+Get-Item $env:USERPROFILE\.config\opencode\* | Select Name, LinkType   # SymbolicLink
+```
 
-- **Change here** → `git add -A && git commit && git push`
-- **Other machine** → `git pull` (that's the whole "automatic" — no branch
-  per OS, no merge hell; 99% of this content is OS-agnostic by design)
+## Ongoing sync (the daily flow)
+
+Symlinks make the repo file *be* the live config, so every change travels
+with git. **No prompt or AI needed — these commands are the whole flow:**
+
+**After making a change (on whichever machine):**
+
+```sh
+cd ~/opencode-system && git add -A && git commit -m "describe the change" && git push
+```
+```powershell
+cd C:\Users\Vijay\system; git add -A; git commit -m "describe the change"; git push
+```
+
+**To pull changes made on the other machine:**
+
+```sh
+cd ~/opencode-system && git pull
+```
+```powershell
+cd C:\Users\Vijay\system; git pull
+```
+
+Because `~/.config/opencode/` is symlinked, a `git pull` updates the live
+rules/agents instantly — no re-install, no restart.
+
+Optional (if you want OpenCode to do it): *"Run `git -C ~/opencode-system
+pull`, summarize what changed in AGENTS.md or agents/, and flag any rule that
+needs an OS-specific tweak."*
 
 ## Rules
 

@@ -4,11 +4,12 @@ These rules apply to every agent and model. Higher-priority system and developer
 instructions always win. Project-level `AGENTS.md` and repository docs override
 this file where they conflict.
 
-> **Sync note:** this file lives in the `system` repo and is symlinked into
-> `~/.config/opencode/` by `install.sh` / `install.ps1`. Edit it here, then
-> `git commit` + `git push`; other machines pick it up with `git pull`.
-> Detect the host OS at runtime and use its native commands — never hardcode
-> OS-specific commands or absolute paths in this file or in agent files.
+> **Sync note:** this file lives in the `opencode-system` repo and is
+> symlinked into `~/.config/opencode/` by `install.sh` / `install.ps1`.
+> Edit it here, then `git commit` + `git push`; other machines pick it up with
+> `git pull`. Detect the host OS at runtime and use its native commands —
+> never hardcode OS-specific commands or absolute paths in this file or in
+> agent files.
 
 ## Skill routing
 
