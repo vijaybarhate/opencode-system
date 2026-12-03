@@ -8,14 +8,17 @@ branch** (OS-agnostic core + thin per-OS bootstrap).
 
 | Path | What it is |
 | --- | --- |
-| `AGENTS.md` | Global rules: anti-slop, atomic execution, Google AI Mode bridge (with tab verification), subagent usage + dual UI review, interaction state matrix, tech-debt logging |
-| `agents/` | Model-agnostic subagents: `builder`, `tester`, `reviewer`, `ux-auditor` |
+| `AGENTS.md` | Global rules: hard line-caps (AGENTS.md <= 250, skills <= 150, replacement-not-addition), daily scout verification (PROPOSAL.md → Brain APPROVED → builder applies), anti-slop, bridge (tab verification), subagent usage + dual UI review, interaction state matrix, sync, server cleanup, tech-debt logging |
+| `agents/` | 6 Team Leads (`architect` + live internet, `design-lead`, `builder`, `tester`, `reviewer` + hacker eye, `ux-auditor`) + `scout` (daily 24h research, never self-edits) — all model-agnostic |
+| `skills/` | Portable playbooks: `s-tier-design.md` (20 UX laws, 7-step pipeline, S-tier arsenal, micro-delights — auto-injected by design-lead), `adversarial-security.md` (no-obscurity, AI-blindspot checklist — enforced by reviewer) |
+| `docs/architecture.excalidraw` | System diagram (Brain + Hands + Leads + Scout + repo sync) |
 | `ARCHITECT_PROMPT.md` | Master prompt: paste into a new Google AI Mode chat → 5–7 clarifying questions → frontier-grade `PLAN.md` |
 | `install.sh` | Linux/macOS: symlinks the above into `~/.config/opencode/` |
 | `install.ps1` | Windows: same into `%USERPROFILE%\.config\opencode\` (copy fallback) |
 
-Machine-local stuff (skills, commands, plugins, `cli.json`, `opencode.json`)
-stays out of this repo on purpose — it is not portable.
+Machine-local stuff (commands, plugins, `cli.json`, `opencode.json`, and your
+own extra `~/.config/opencode/skills/*` beyond the repo's two portable
+playbooks) stays out of this repo on purpose — it is not portable.
 
 ## Install (one-time, per machine)
 

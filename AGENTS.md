@@ -32,7 +32,10 @@ this file where they conflict.
    - genuinely independent parallel work: `dispatching-parallel-agents`
    - code review: `code-reviewer`; security review: `security-reviewer`
    - CI/CD, containers, or cloud infrastructure: `devops-engineer`
-   - frontend or UI design: `ui-ux-pro-max` or `frontend-dev`
+   - frontend or UI design: `ui-ux-pro-max` or `frontend-dev`, plus repo skill
+     `skills/s-tier-design.md` (mandatory for any UI task)
+   - auth, AI outputs, errors, shell, network boundaries: repo skill
+     `skills/adversarial-security.md` (mandatory for those tasks)
    - before claiming completion of a code change: `verification-before-completion`
 5. Read the full `SKILL.md` for a selected skill before following it. The list
    above is a router, not the complete catalog; prefer the skills actually
@@ -119,16 +122,54 @@ only when stuck or facing a deep design decision:
    question to `HELP_REQUEST.md` (exact error, code snippet, specific
    question) and ask the user to paste it into the Google AI Mode thread.
 
+## Hard line-caps (non-negotiable)
+
+Bloat is slop, and small models rot under it. These caps are HARD —
+exceeding one is a BLOCKER in review, not a suggestion:
+
+- Always-loaded `AGENTS.md` hard cap: **<= 250 lines / ~10 KB**. Core
+  routing + 1-line rules only — detail lives in agents/ and skills/.
+- On-demand `skills/*.md`: **<= 150 lines per file**. A lead loads its
+  playbook only when its domain is active (UI work never loads security
+  bulk and vice versa).
+- **Rule replacement, not just addition:** a new pattern or trend merges
+  with or replaces a redundant/weak old line — never blind append.
+- No error/detail string past **500 chars** in user-facing output (redact
+  + truncate, see adversarial-security skill).
+- Reviewer enforces caps on every gate. If a cap forces an awkward split,
+  the design is wrong — simplify first.
+
+## Daily scout verification
+
+`@scout` runs when Vijay says "Run daily scout", or via OS scheduler
+(cron on Linux Mint / Task Scheduler on Windows) once every 24 hours:
+
+1. Scout researches ONLY 3 areas via live web search: new web/AI security
+   vulnerabilities · modern UI/UX craft, micro-delights & S-tier libraries
+   · OpenCode / small-model prompting tricks.
+2. Scout NEVER edits `AGENTS.md` or `skills/` itself. It writes only a
+   small `PROPOSAL.md`: max 3 bullets, each with What to add + Which old
+   line to replace/compact + Why it matters — then posts it in the active
+   Google AI Mode thread (bridge rules: tab verification, never a new
+   chat).
+3. Only when Google AI Mode replies "APPROVED" with a merge location may
+   `@builder` apply it — then commit + push to `main`.
+4. Nothing worth adding → report "no changes proposed" and stop.
+
 ## Subagent usage
 
-- Prefer the global subagents for multi-step work: `builder` (implementation
-  from PLAN.md / task), `tester` (runs build/lint/test, fixes stack traces),
-  `reviewer` (strict senior code & UI review, regressions, edge cases,
-  AI-slop check), `ux-auditor` (page-level rendered UX: above-the-fold
-  density, hierarchy, responsive, a11y). Launch them via the `subagent`
-  tool; do not spawn more than needed for the task.
-- Subagents are model-agnostic: they inherit the session's model. Do not
-  hardcode a model name in agent files.
+6 Team Leads + 1 daily updater, all model-agnostic (they inherit the
+session's model — never hardcode a model name):
+
+- `architect` (PLAN/decisions, live-internet docs + versions + inspiration)
+  → `design-lead` (UI taste, auto-injects `skills/s-tier-design.md`) →
+  `builder` (implementation from PLAN.md / task) → `tester` (runs
+  build/lint/test, fixes stack traces) → `reviewer` (senior + hacker-eye
+  review, enforces `skills/adversarial-security.md`) → `ux-auditor`
+  (page-level rendered UX: above-the-fold density, hierarchy, responsive,
+  a11y). `scout` updates the system itself, never project code.
+- Launch via the `subagent` tool; do not spawn more than needed for the
+  task.
 - **Any UI change must get both**: the `reviewer` (code-level) and the
   `ux-auditor` (page-level). Component-only visual review is not enough —
   check the whole rendered page at multiple viewports, especially whether
@@ -149,15 +190,16 @@ symlinked from it). Sync is OpenCode's job, not the user's:
   forward) before starting work and mention what changed; if the working
   tree is dirty, ask Vijay before touching it. Never start work on stale
   rules when the other machine has pushed updates.
-- **After changing any repo file** (`AGENTS.md`, `agents/`,
-  `ARCHITECT_PROMPT.md`, installers, README): immediately
+- **After changing any repo file** (`AGENTS.md`, `agents/`, `skills/`,
+  `docs/`, `ARCHITECT_PROMPT.md`, installers, README): immediately
   `git add -A && git commit -m "<what changed and why>" && git push`.
 - **Before applying changes that came from the other machine** (user says the
   other laptop pushed, or asks to sync): `git pull` first, summarize what
   changed, then continue. If the pull would conflict with uncommitted local
   changes, stop and ask — never force.
 - Never commit secrets, machine-local config (`opencode.json`, `cli.json`,
-  `skills/`, `commands/`, `plugins/`), or backup folders.
+  `commands/`, `plugins/`, machine-local `skills/` beyond the repo's two
+  portable playbooks), or backup folders.
 
 ## Server cleanup before DONE
 
