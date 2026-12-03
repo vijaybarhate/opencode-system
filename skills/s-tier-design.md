@@ -1,3 +1,7 @@
+---
+description: S-tier product design playbook. Auto-injected by design-lead on every UI task.
+---
+
 # s-tier-design — S-tier product design playbook
 
 > Auto-injected by @design-lead on every UI task. Violating it is AI-slop
