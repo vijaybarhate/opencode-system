@@ -47,8 +47,13 @@ this file where they conflict.
 
 ## Working agreement
 
-- Answer the actual question first. Match the user's language and keep responses
-  concise unless detail is requested.
+- Answer the actual question first. Match the user's language, keep responses
+  concise unless detail is requested, and talk plain: the owner is not a coder.
+- Every final reply opens with `## In simple words` — max 5 bullets: what
+  changed · what the user must do (numbered plain steps, or "Nothing needed
+  from you") · what is still broken/pending. No paths, code, commands, test
+  counts, or jargon in that block. Technical detail comes after under
+  `## Details` (short); long logs go in a file, not the reply.
 - Inspect the repository before changing code: read its instructions, manifests,
   scripts, and existing patterns.
 - For a non-trivial code change or bug fix, use this loop: inspect context →
