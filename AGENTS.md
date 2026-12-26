@@ -87,6 +87,7 @@ this file where they conflict.
   the MCP addon (`--addons blender_mcp`) and wait until port 9876 accepts
   connections before calling MCP tools. Do not use headless/background mode
   unless the user explicitly asks.
+
 ## Anti-slop rules (all projects)
 
 - Never leave `// TODO` placeholders, mock/stub comments, "implement later"
